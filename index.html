@@ -7,657 +7,506 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:-apple-system,BlinkMacSystemFont,'Hiragino Sans',sans-serif;background:#f0f4f8;padding:20px;color:#2d3748;min-height:100vh}
-h1{text-align:center;font-size:1.6rem;font-weight:800;color:#2d3748;margin-bottom:4px}
-.sub{text-align:center;color:#a0aec0;font-size:.82rem;margin-bottom:22px}
-.container{max-width:1100px;margin:0 auto}
+h1{text-align:center;font-size:1.55rem;font-weight:800;color:#2d3748;margin-bottom:4px}
+.sub{text-align:center;color:#a0aec0;font-size:.8rem;margin-bottom:20px}
+.wrap{max-width:1100px;margin:0 auto}
+.card{background:#fff;border-radius:14px;padding:20px;margin-bottom:14px;box-shadow:0 3px 12px rgba(0,0,0,.07)}
+.card-title{font-size:.95rem;font-weight:700;color:#4a5568;margin-bottom:14px}
 
-/* Cards */
-.card{background:#fff;border-radius:16px;padding:22px;margin-bottom:16px;box-shadow:0 3px 14px rgba(0,0,0,.07)}
-.card-title{font-size:.98rem;font-weight:700;color:#4a5568;margin-bottom:16px}
+.slot-card{border:1.5px solid #e2e8f0;border-radius:12px;overflow:hidden;margin-bottom:10px}
+.slot-card.has-image{border-color:#68d391}
+.slot-head{display:grid;grid-template-columns:160px 1fr 190px}
 
-/* Slot list */
-#slots-list{display:flex;flex-direction:column;gap:14px}
+.up-pane{padding:14px;border-right:1px solid #edf2f7;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;min-height:130px;transition:.2s}
+.up-pane:hover{background:#f7fafc}.up-pane.drag-over{background:#ebf8ff}
+.up-icon{font-size:1.8rem}
+.up-lbl{font-size:.73rem;color:#a0aec0;text-align:center;line-height:1.4}
+.up-thumb{max-height:80px;max-width:140px;border-radius:5px;object-fit:contain}
 
-/* Single slot card */
-.slot-card{border:1.5px solid #e2e8f0;border-radius:14px;overflow:hidden;transition:.2s}
-.slot-card.has-image{border-color:#48bb78}
-.slot-top{display:grid;grid-template-columns:1fr 1fr 1fr;gap:0}
+.cfg-pane{padding:12px 14px;border-right:1px solid #edf2f7;background:#fafafa;display:flex;flex-direction:column;gap:8px;font-size:.78rem}
+.cfg-row{display:flex;align-items:center;gap:6px;color:#4a5568}
+.cfg-row label{font-weight:600;white-space:nowrap}
+.cfg-row input[type=number]{width:48px;padding:3px 5px;border:1px solid #e2e8f0;border-radius:5px;font-size:.78rem;text-align:center}
+.cfg-row input[type=text]{flex:1;padding:3px 7px;border:1px solid #e2e8f0;border-radius:5px;font-size:.78rem}
+.cfg-row textarea{flex:1;padding:3px 7px;border:1px solid #e2e8f0;border-radius:5px;font-size:.73rem;resize:vertical;min-height:52px;line-height:1.4}
+.cfg-hint{font-size:.65rem;color:#a0aec0;line-height:1.4}
+.cfg-sep{height:1px;background:#edf2f7}
+.crop-box{background:#fff8e1;border:1px dashed #fbd38d;border-radius:7px;padding:7px 9px;display:flex;flex-direction:column;gap:5px}
+.crop-box .cb-title{font-size:.71rem;font-weight:700;color:#744210}
+.sl-row{display:flex;align-items:center;gap:5px;font-size:.73rem}
+.sl-row label{font-weight:600;white-space:nowrap;min-width:80px}
+.sl-row input[type=range]{flex:1;accent-color:#ed8936}
+.sl-row .sv{color:#dd6b20;font-weight:700;width:30px;text-align:right;font-size:.72rem}
 
-/* Upload pane */
-.upload-pane{padding:16px;border-right:1px solid #f0f4f8;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;transition:.2s}
-.upload-pane:hover{background:#f7fafc}
-.upload-pane.drag-over{background:#ebf8ff}
-.up-icon{font-size:2rem}
-.up-label{font-size:.8rem;color:#718096;text-align:center}
-.up-thumb{max-height:90px;max-width:100%;border-radius:6px;object-fit:contain}
+.pv-pane{padding:10px;background:#f7fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px}
+.pv-pane canvas{max-width:100%;border-radius:5px}
+.pv-hint{font-size:.63rem;color:#a0aec0;text-align:center;line-height:1.3}
 
-/* Config pane */
-.config-pane{padding:14px 16px;border-right:1px solid #f0f4f8;background:#fafafa;display:flex;flex-direction:column;gap:10px}
-.cfg-row{display:flex;align-items:center;gap:8px;font-size:.8rem;color:#4a5568}
-.cfg-row label{font-weight:600;white-space:nowrap;flex:0 0 auto}
-.cfg-row input[type=number]{width:52px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:6px;font-size:.8rem;text-align:center}
-.cfg-row input[type=text]{flex:1;padding:4px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:.8rem}
-.cfg-row textarea{flex:1;padding:4px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:.78rem;resize:vertical;min-height:44px;line-height:1.4}
-.cfg-hint{font-size:.68rem;color:#a0aec0;line-height:1.5}
+.slot-bar{display:flex;align-items:center;gap:7px;padding:7px 12px;background:#f7fafc;border-top:1px solid #edf2f7;flex-wrap:wrap}
+.slot-id{font-size:.7rem;color:#c0c8d4}
+.bbtn{font-size:.72rem;font-weight:600;cursor:pointer;border:none;background:none;padding:3px 8px;border-radius:5px;transition:.15s}
+.bbtn.detect{color:#4299e1}.bbtn.detect:hover{background:#ebf8ff}
+.bbtn.adjust{color:#718096}.bbtn.adjust:hover{background:#edf2f7}
+.bbtn.del{color:#e53e3e;margin-left:auto}.bbtn.del:hover{background:#fff5f5}
 
-/* Preview pane */
-.preview-pane{padding:12px;background:#f7fafc;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
-.preview-pane canvas{max-width:100%;border-radius:6px;display:block}
-.prev-hint{font-size:.68rem;color:#a0aec0;text-align:center}
-.prev-hint.warn{color:#e53e3e;font-weight:600}
+.adj-drawer{display:none;padding:10px 14px;background:#fffbeb;border-top:1px dashed #fbd38d;gap:8px;flex-wrap:wrap}
+.adj-drawer.open{display:flex}
+.adj-item{display:flex;align-items:center;gap:5px;font-size:.73rem}
+.adj-item label{font-weight:600;white-space:nowrap;min-width:72px}
+.adj-item input[type=range]{width:90px;accent-color:#667eea}
+.adj-item .sv{color:#667eea;font-weight:700;width:34px;font-size:.71rem}
 
-/* Slot bottom controls */
-.slot-bottom{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#f7fafc;border-top:1px solid #f0f4f8;flex-wrap:wrap}
-.btn-detect{font-size:.75rem;color:#4299e1;font-weight:600;cursor:pointer;border:none;background:none;padding:4px 8px;border-radius:6px;transition:.15s}
-.btn-detect:hover{background:#ebf8ff}
-.btn-adjust{font-size:.75rem;color:#718096;cursor:pointer;border:none;background:none;padding:4px 8px;border-radius:6px;transition:.15s}
-.btn-adjust:hover{background:#edf2f7}
-.slot-num{font-size:.72rem;color:#a0aec0;margin-right:auto}
-.btn-del{font-size:.75rem;color:#e53e3e;cursor:pointer;border:none;background:none;padding:4px 8px;border-radius:6px;transition:.15s;margin-left:auto}
-.btn-del:hover{background:#fff5f5}
+.add-btn{display:flex;align-items:center;justify-content:center;gap:7px;padding:13px;border:2px dashed #cbd5e0;border-radius:12px;cursor:pointer;font-size:.83rem;color:#718096;font-weight:600;transition:.2s}
+.add-btn:hover{border-color:#4299e1;color:#4299e1;background:#ebf8ff}
 
-/* Grid adjust drawer */
-.adjust-drawer{display:none;padding:12px 16px;background:#fffbeb;border-top:1px dashed #fbd38d;flex-wrap:wrap;gap:8px}
-.adjust-drawer.open{display:flex}
-.slider-item{display:flex;align-items:center;gap:6px;font-size:.75rem;color:#4a5568}
-.slider-item label{font-weight:600;white-space:nowrap;flex:0 0 90px}
-.slider-item input[type=range]{width:100px;accent-color:#667eea}
-.slider-item .sv{color:#667eea;font-weight:700;width:36px}
+.glob-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.glob-item{display:flex;align-items:center;gap:7px;font-size:.82rem}
+.glob-item label{font-weight:600;color:#4a5568;white-space:nowrap}
+.glob-item input[type=range]{width:130px;accent-color:#667eea}
+.glob-item .sv{color:#667eea;font-weight:700;width:26px}
+.glob-item input[type=checkbox]{accent-color:#667eea;width:14px;height:14px}
+.glob-hint{font-size:.7rem;color:#a0aec0;margin-top:6px;line-height:1.5}
 
-/* Add slot */
-.add-slot-btn{display:flex;align-items:center;justify-content:center;gap:8px;padding:14px;border:2px dashed #cbd5e0;border-radius:14px;cursor:pointer;font-size:.85rem;color:#718096;font-weight:600;transition:.2s}
-.add-slot-btn:hover{border-color:#4299e1;color:#4299e1;background:#ebf8ff}
-
-/* Global settings */
-.glob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-.setting-block{display:flex;flex-direction:column;gap:6px}
-.setting-block label{font-weight:600;font-size:.83rem;color:#4a5568}
-.setting-block input[type=range]{accent-color:#667eea}
-.sv-badge{color:#667eea;font-weight:700}
-.hint{font-size:.7rem;color:#a0aec0;line-height:1.5}
-.sep{height:1px;background:#f0f4f8;margin:14px 0}
-.glob-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.trim-block{text-align:center}
-.trim-block label{font-size:.75rem;color:#718096;font-weight:600;display:block;margin-bottom:4px}
-.trim-block input[type=number]{width:64px;padding:5px;border:1px solid #e2e8f0;border-radius:6px;font-size:.82rem;text-align:center}
-.badge-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:2px}
-.badge-row label{font-size:.8rem;font-weight:600;color:#4a5568}
-.badge-row select{padding:4px 8px;border:1px solid #e2e8f0;border-radius:6px;font-size:.8rem}
-.badge-row input[type=number]{width:60px;padding:4px 6px;border:1px solid #e2e8f0;border-radius:6px;font-size:.8rem;text-align:center}
-.badge-row input[type=checkbox]{accent-color:#667eea;width:15px;height:15px}
-
-/* Buttons */
-.btn{display:inline-flex;align-items:center;gap:7px;padding:12px 26px;border:none;border-radius:10px;cursor:pointer;font-size:.93rem;font-weight:700;transition:.15s}
-.btn:hover{transform:translateY(-1px)}
-.btn:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:11px 24px;border:none;border-radius:9px;cursor:pointer;font-size:.9rem;font-weight:700;transition:.15s}
+.btn:hover{transform:translateY(-1px)}.btn:active{transform:translateY(1px)}
 .btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
-.btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;box-shadow:0 4px 12px rgba(102,126,234,.3)}
-.btn-green{background:linear-gradient(135deg,#48bb78,#38a169);color:#fff;box-shadow:0 4px 12px rgba(72,187,120,.3)}
-.actions{display:flex;gap:12px;flex-wrap:wrap}
-.progress-wrap{margin-top:12px;background:#e2e8f0;border-radius:99px;height:7px;overflow:hidden;display:none}
-.progress-bar{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);transition:width .2s}
-.status{font-size:.82rem;color:#718096;margin-top:8px;min-height:1.1em}
+.btn-primary{background:linear-gradient(135deg,#667eea,#764ba2);color:#fff;box-shadow:0 3px 10px rgba(102,126,234,.3)}
+.btn-green{background:linear-gradient(135deg,#48bb78,#38a169);color:#fff;box-shadow:0 3px 10px rgba(72,187,120,.3)}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.prog-wrap{margin-top:10px;background:#e2e8f0;border-radius:99px;height:6px;overflow:hidden;display:none}
+.prog-bar{height:100%;background:linear-gradient(90deg,#667eea,#764ba2);transition:width .2s}
+.status{font-size:.8rem;color:#718096;margin-top:7px;min-height:1.1em}
 
-/* Results */
-.result-section{margin-top:18px;display:none}
-.result-section h3{font-size:.88rem;color:#4a5568;margin-bottom:10px;font-weight:600}
-.result-grid{display:flex;flex-wrap:wrap;gap:8px}
-.r-group{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid #f0f4f8;width:100%}
+.result-sec{margin-top:16px;display:none}
+.result-sec h3{font-size:.85rem;color:#4a5568;margin-bottom:8px;font-weight:600}
+.result-grid{display:flex;flex-wrap:wrap;gap:7px}
+.r-group{display:flex;flex-wrap:wrap;gap:7px;width:100%;margin-bottom:6px;padding-bottom:8px;border-bottom:1px solid #f0f4f8}
 .r-group:last-child{border-bottom:none;margin-bottom:0}
-.result-item{text-align:center;width:calc(12.5% - 8px);min-width:70px}
-.canvas-wrap{position:relative;border-radius:8px;overflow:hidden;cursor:pointer;border:1px solid #e2e8f0;
-  background-color:#ddd;
-  background-image:linear-gradient(45deg,#bbb 25%,transparent 25%),linear-gradient(-45deg,#bbb 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#bbb 75%),linear-gradient(-45deg,transparent 75%,#bbb 75%);
-  background-size:8px 8px;background-position:0 0,0 4px,4px -4px,-4px 0;
-  transition:.15s}
-.canvas-wrap:hover{box-shadow:0 0 0 2.5px #667eea}
-.canvas-wrap canvas{display:block;width:100%;height:auto}
-.r-name{font-size:.58rem;color:#a0aec0;margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.dl-hint{font-size:.72rem;color:#a0aec0;text-align:center;margin-top:8px}
+.r-item{text-align:center;flex:0 0 calc(12.5% - 7px);min-width:65px}
+.c-wrap{border-radius:7px;overflow:hidden;cursor:pointer;border:1px solid #e2e8f0;
+  background-color:#ccc;
+  background-image:linear-gradient(45deg,#aaa 25%,transparent 25%),linear-gradient(-45deg,#aaa 25%,transparent 25%),linear-gradient(45deg,transparent 75%,#aaa 75%),linear-gradient(-45deg,transparent 75%,#aaa 75%);
+  background-size:8px 8px;background-position:0 0,0 4px,4px -4px,-4px 0;transition:.15s}
+.c-wrap:hover{box-shadow:0 0 0 2px #667eea}
+.c-wrap canvas{display:block;width:100%;height:auto}
+.r-name{font-size:.57rem;color:#a0aec0;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dl-hint{font-size:.7rem;color:#a0aec0;text-align:center;margin-top:6px}
 </style>
 </head>
 <body>
-<div class="container">
+<div class="wrap">
 
 <h1>スタンプ グリッド分割・背景透過ツール</h1>
-<p class="sub">グリッド画像を分割して背景を透過 → 個別PNG / ZIP でダウンロード</p>
+<p class="sub">グリッド画像をアップロード → 自動分割・背景透過 → PNG / ZIP ダウンロード</p>
 
-<!-- Images -->
 <div class="card">
   <div class="card-title">画像と設定</div>
   <div id="slots-list"></div>
-  <div class="add-slot-btn" onclick="addSlot()" style="margin-top:12px">＋ 画像を追加</div>
+  <div class="add-btn" onclick="addSlot()" style="margin-top:10px">＋ 画像を追加</div>
 </div>
 
-<!-- Global settings -->
 <div class="card">
-  <div class="card-title">処理設定</div>
-
-  <div class="glob-grid">
-    <div class="setting-block">
-      <label>背景除去の強さ（許容値）　<span class="sv-badge" id="tol-v">20</span></label>
+  <div class="card-title">背景除去・バッジ除去（全画像共通）</div>
+  <div class="glob-row">
+    <div class="glob-item">
+      <label>背景許容値</label>
       <input type="range" id="tol" min="5" max="70" value="20"
              oninput="document.getElementById('tol-v').textContent=this.value">
-      <div class="hint">10〜20：純白のみ除去（安全）<br>30〜50：薄いグレーも除去<br>60〜70：淡い色も除去（攻め）</div>
+      <span class="sv" id="tol-v">20</span>
     </div>
-    <div class="setting-block">
-      <label>下端カット率　<span class="sv-badge" id="crop-v">0%</span></label>
-      <input type="range" id="crop" min="0" max="30" value="0"
-             oninput="document.getElementById('crop-v').textContent=this.value+'%'">
-      <div class="hint">Finderスクリーンショットのファイル名ラベルを除去するときに使用。<br>15〜20% が目安。</div>
-    </div>
-    <div class="setting-block">
-      <label>セル内マージン除去（四辺）</label>
-      <div class="glob-grid-4" style="margin-top:4px">
-        <div class="trim-block"><label>上 (px)</label><input type="number" id="trim-t" value="0" min="0" max="200"></div>
-        <div class="trim-block"><label>左 (px)</label><input type="number" id="trim-l" value="0" min="0" max="200"></div>
-        <div class="trim-block"><label>右 (px)</label><input type="number" id="trim-r" value="0" min="0" max="200"></div>
-        <div class="trim-block"><label>下 (px)</label><input type="number" id="trim-b" value="0" min="0" max="200"></div>
-      </div>
-      <div class="hint" style="margin-top:4px">各セルの端を切り詰めます。角の数字バッジを除去したい場合は上・左を 30〜50 に。</div>
-    </div>
-  </div>
-
-  <div class="sep"></div>
-
-  <div class="setting-block">
-    <label>角バッジを円形マスクで除去（⑨⑩などの丸数字）</label>
-    <div class="badge-row" style="margin-top:6px">
-      <input type="checkbox" id="badge-en">
-      <label for="badge-en">有効にする</label>
-      <label>コーナー</label>
-      <select id="badge-corner">
+    <div class="glob-item" style="gap:10px;flex-wrap:wrap">
+      <label>数字バッジを自動除去</label>
+      <input type="checkbox" id="badge-auto" checked>
+      <span style="font-size:.78rem;color:#4a5568">コーナー</span>
+      <select id="badge-corner" style="padding:3px 6px;border:1px solid #e2e8f0;border-radius:5px;font-size:.78rem">
         <option value="tl">左上</option>
         <option value="tr">右上</option>
         <option value="bl">左下</option>
         <option value="br">右下</option>
       </select>
-      <label>半径 (px)</label>
-      <input type="number" id="badge-r" value="40" min="10" max="200">
+      <span style="font-size:.78rem;color:#4a5568">最大半径</span>
+      <input type="number" id="badge-maxr" value="60" min="10" max="300"
+             style="width:52px;padding:3px 5px;border:1px solid #e2e8f0;border-radius:5px;font-size:.78rem;text-align:center">
+      <span style="font-size:.7rem;color:#a0aec0">px（⑨⑩などの丸数字を自動検出して透過。検出できない場合のみ調整）</span>
     </div>
-    <div class="hint" style="margin-top:4px">指定コーナーから半径 N px 以内のピクセルを透明にします。コーナーバッジが画像端にある場合に有効。</div>
   </div>
+  <div class="glob-hint">背景許容値: 10〜20 = 純白のみ除去 / 30〜50 = 薄いグレーも除去 / 60〜70 = 淡い色まで除去</div>
 </div>
 
-<!-- Process -->
 <div class="card">
   <div class="card-title">処理 ＆ ダウンロード</div>
   <div class="actions">
     <button class="btn btn-primary" id="proc-btn" onclick="processAll()">✨ 処理する</button>
     <button class="btn btn-green" id="dl-btn" onclick="dlZip()" disabled>📦 ZIPでまとめてダウンロード</button>
   </div>
-  <div class="progress-wrap" id="prog-wrap"><div class="progress-bar" id="prog-bar" style="width:0%"></div></div>
+  <div class="prog-wrap" id="prog-wrap"><div class="prog-bar" id="prog-bar" style="width:0%"></div></div>
   <div class="status" id="status"></div>
-  <div class="result-section" id="result-sec">
+  <div class="result-sec" id="result-sec">
     <h3>処理結果（各スタンプをクリックで個別ダウンロード）</h3>
     <div class="result-grid" id="result-grid"></div>
-    <div class="dl-hint">↑ クリックで1枚ずつ ／ 上の「ZIPでまとめてダウンロード」で一括</div>
+    <div class="dl-hint">↑ クリックで1枚ずつ ／ 「ZIPでまとめてダウンロード」で一括</div>
   </div>
 </div>
 
 </div>
 
 <script>
-/* ==================== STATE ==================== */
 let slotCount = 0;
-const slots = {}; // slotId → { img, vDivs:[], hDivs:[], cols, rows }
-const processed = []; // { canvas, name }
+const slots = {};
+const processed = [];
 
-/* ==================== SLOT MANAGEMENT ==================== */
+/* ======== ADD SLOT ======== */
 function addSlot() {
   const id = ++slotCount;
   slots[id] = { img: null, vDivs: [.25,.5,.75], hDivs: [.5], cols: 4, rows: 2 };
-
   const el = document.createElement('div');
-  el.className = 'slot-card';
-  el.id = 'slot-' + id;
+  el.className = 'slot-card'; el.id = 'slot-' + id;
   el.innerHTML = `
-    <div class="slot-top">
-      <!-- Upload pane -->
-      <div class="upload-pane" id="up-${id}"
+    <div class="slot-head">
+      <div class="up-pane" id="up-${id}"
            onclick="document.getElementById('fi-${id}').click()"
-           ondragover="evDrag(event,${id},1)" ondragleave="evDrag(event,${id},0)" ondrop="evDrop(event,${id})">
+           ondragover="dg(event,${id},1)" ondragleave="dg(event,${id},0)" ondrop="dp(event,${id})">
         <div class="up-icon">📁</div>
-        <div class="up-label">クリックまたは<br>ドラッグ＆ドロップ</div>
+        <div class="up-lbl">クリックまたは<br>ドロップ</div>
       </div>
-      <!-- Config pane -->
-      <div class="config-pane">
+      <div class="cfg-pane">
         <div class="cfg-row">
-          <label>列数</label>
-          <input type="number" id="cols-${id}" value="4" min="1" max="20"
-                 onchange="onGridChange(${id})">
-          <label>行数</label>
-          <input type="number" id="rows-${id}" value="2" min="1" max="20"
-                 onchange="onGridChange(${id})">
+          <label>列数</label><input type="number" id="cols-${id}" value="4" min="1" max="20" onchange="gridChange(${id})">
+          <label>行数</label><input type="number" id="rows-${id}" value="2" min="1" max="20" onchange="gridChange(${id})">
         </div>
         <div class="cfg-row">
-          <label>ファイル名プレフィックス</label>
-          <input type="text" id="prefix-${id}" value="" placeholder="例: stamp_">
+          <label>プレフィックス</label><input type="text" id="pfx-${id}" value="" placeholder="例: stamp_">
+          <label>開始番号</label><input type="number" id="sn-${id}" value="1" min="0">
+          <label>桁数</label><input type="number" id="dg-${id}" value="2" min="1" max="4">
         </div>
-        <div class="cfg-row">
-          <label>開始番号</label>
-          <input type="number" id="startnum-${id}" value="1" min="0">
-          <label>桁数</label>
-          <input type="number" id="digits-${id}" value="2" min="1" max="4">
-        </div>
-        <div class="cfg-row" style="flex-direction:column;align-items:flex-start;gap:3px">
-          <label>カスタム名（任意・改行区切り）</label>
-          <textarea id="names-${id}" placeholder="入力すると番号の代わりにこの名前を使用&#10;例:&#10;OK&#10;ありがとう&#10;おはよう"></textarea>
+        <div class="cfg-row" style="flex-direction:column;align-items:flex-start;gap:2px">
+          <label>カスタム名（改行区切り・任意）</label>
+          <textarea id="nm-${id}" placeholder="入力すると番号の代わりに使用&#10;例:&#10;OK&#10;ありがとう&#10;おはよう"></textarea>
         </div>
         <div class="cfg-hint">カスタム名未入力 → プレフィックス＋番号で自動命名</div>
+        <div class="cfg-sep"></div>
+        <div class="crop-box">
+          <div class="cb-title">📐 この画像のカット設定</div>
+          <div class="sl-row">
+            <label>上端カット</label>
+            <input type="range" id="tc-${id}" min="0" max="30" value="0"
+                   oninput="document.getElementById('tc-v-${id}').textContent=this.value+'%'">
+            <span class="sv" id="tc-v-${id}">0%</span>
+          </div>
+          <div class="sl-row">
+            <label>下端カット</label>
+            <input type="range" id="bc-${id}" min="0" max="30" value="0"
+                   oninput="document.getElementById('bc-v-${id}').textContent=this.value+'%'">
+            <span class="sv" id="bc-v-${id}">0%</span>
+            <span style="font-size:.63rem;color:#a0aec0">Finderのファイル名が映る場合→15〜20%</span>
+          </div>
+        </div>
       </div>
-      <!-- Preview pane -->
-      <div class="preview-pane" id="pv-${id}">
-        <div class="up-label" style="color:#cbd5e0">画像をアップロードすると<br>グリッドプレビューが表示されます</div>
+      <div class="pv-pane" id="pv-${id}">
+        <div class="up-lbl" style="color:#cbd5e0;font-size:.72rem">画像をアップロードすると<br>プレビュー表示</div>
       </div>
     </div>
-    <!-- Slot controls -->
-    <div class="slot-bottom">
-      <span class="slot-num">画像 ${id}</span>
-      <button class="btn-detect" onclick="runAutoDetect(${id})">🔍 境界を自動検出</button>
-      <button class="btn-adjust" onclick="toggleAdjust(${id})">⚙️ グリッドを手動調整</button>
-      <button class="btn-del" onclick="removeSlot(${id})">✕ 削除</button>
+    <div class="slot-bar">
+      <span class="slot-id">画像 ${id}</span>
+      <button class="bbtn detect" onclick="runAutoDetect(${id})">🔍 境界を自動検出</button>
+      <button class="bbtn adjust" onclick="toggleAdj(${id})">⚙️ グリッドを手動調整</button>
+      <button class="bbtn del" onclick="rmSlot(${id})">✕ 削除</button>
     </div>
-    <!-- Adjust drawer -->
-    <div class="adjust-drawer" id="adj-${id}"></div>
+    <div class="adj-drawer" id="adj-${id}"></div>
   `;
   document.getElementById('slots-list').appendChild(el);
-
-  // Hidden file input (outside the slot to avoid event bubbling issues)
   const fi = document.createElement('input');
-  fi.type = 'file'; fi.accept = 'image/*'; fi.style.display = 'none';
-  fi.id = 'fi-' + id;
-  fi.onchange = () => loadImgFile(id, fi.files[0]);
+  fi.type='file'; fi.accept='image/*'; fi.style.display='none'; fi.id='fi-'+id;
+  fi.onchange = () => loadFile(id, fi.files[0]);
   document.body.appendChild(fi);
 }
 
-function removeSlot(id) {
-  document.getElementById('slot-' + id)?.remove();
-  document.getElementById('fi-' + id)?.remove();
-  delete slots[id];
-}
+function rmSlot(id) { document.getElementById('slot-'+id)?.remove(); document.getElementById('fi-'+id)?.remove(); delete slots[id]; }
 
-/* ==================== DRAG & DROP ==================== */
-function evDrag(e, id, on) {
-  e.preventDefault();
-  document.getElementById('up-' + id).classList.toggle('drag-over', !!on);
-}
-function evDrop(e, id) {
-  e.preventDefault();
-  document.getElementById('up-' + id).classList.remove('drag-over');
-  const f = e.dataTransfer.files[0];
-  if (f) loadImgFile(id, f);
-}
+/* ======== DRAG & DROP ======== */
+function dg(e,id,on){e.preventDefault();document.getElementById('up-'+id).classList.toggle('drag-over',!!on)}
+function dp(e,id){e.preventDefault();document.getElementById('up-'+id).classList.remove('drag-over');const f=e.dataTransfer.files[0];if(f)loadFile(id,f)}
 
-/* ==================== LOAD IMAGE ==================== */
-function loadImgFile(id, file) {
-  if (!file) return;
-  const r = new FileReader();
-  r.onload = e => {
-    const img = new Image();
-    img.onload = () => {
-      slots[id].img = img;
-      // Update upload pane thumbnail
-      const up = document.getElementById('up-' + id);
-      up.innerHTML = `<img class="up-thumb" src="${e.target.result}"><div class="up-label" style="font-size:.7rem;color:#48bb78">✅ 読み込み完了</div>`;
-      document.getElementById('slot-' + id).classList.add('has-image');
-      // Equal-split dividers (default)
-      resetDividers(id);
+/* ======== LOAD IMAGE ======== */
+function loadFile(id, file) {
+  if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const img=new Image();
+    img.onload=()=>{
+      slots[id].img=img;
+      const up=document.getElementById('up-'+id);
+      up.innerHTML=`<img class="up-thumb" src="${e.target.result}"><div class="up-lbl" style="color:#48bb78;font-size:.7rem">✅ 読み込み完了</div>`;
+      document.getElementById('slot-'+id).classList.add('has-image');
+      // Auto-detect on load
+      runAutoDetect(id);
       rebuildSliders(id);
-      drawPreview(id);
+      drawPrev(id);
     };
-    img.src = e.target.result;
+    img.src=e.target.result;
   };
   r.readAsDataURL(file);
 }
 
-/* ==================== DIVIDERS ==================== */
-function resetDividers(id) {
-  const s = slots[id];
-  const cols = parseInt(document.getElementById('cols-' + id).value) || 4;
-  const rows = parseInt(document.getElementById('rows-' + id).value) || 2;
-  s.cols = cols; s.rows = rows;
-  s.vDivs = Array.from({length: cols - 1}, (_, i) => (i + 1) / cols);
-  s.hDivs = Array.from({length: rows - 1}, (_, i) => (i + 1) / rows);
-}
-
-function onGridChange(id) {
-  if (!slots[id].img) return;
-  resetDividers(id);
-  rebuildSliders(id);
-  drawPreview(id);
-}
-
-/* ==================== AUTO-DETECT ==================== */
+/* ======== AUTO-DETECT (minimum brightness = more accurate) ======== */
 function runAutoDetect(id) {
-  const s = slots[id];
-  if (!s.img) { alert('先に画像をアップロードしてください'); return; }
-  const cols = parseInt(document.getElementById('cols-' + id).value) || 4;
-  const rows = parseInt(document.getElementById('rows-' + id).value) || 2;
-  s.cols = cols; s.rows = rows;
+  const s=slots[id]; if(!s.img)return;
+  const cols=parseInt(document.getElementById('cols-'+id).value)||4;
+  const rows=parseInt(document.getElementById('rows-'+id).value)||2;
+  s.cols=cols; s.rows=rows;
+  const img=s.img;
+  const sc=Math.min(1,700/img.naturalWidth);
+  const cv=document.createElement('canvas');
+  cv.width=Math.round(img.naturalWidth*sc); cv.height=Math.round(img.naturalHeight*sc);
+  const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,cv.width,cv.height);
+  const d=ctx.getImageData(0,0,cv.width,cv.height).data;
+  const W=cv.width, H=cv.height;
 
-  const img = s.img;
-  const sc = Math.min(1, 700 / img.naturalWidth);
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.naturalWidth * sc);
-  c.height = Math.round(img.naturalHeight * sc);
-  const ctx = c.getContext('2d');
-  ctx.drawImage(img, 0, 0, c.width, c.height);
-  const d = ctx.getImageData(0, 0, c.width, c.height).data;
-  const W = c.width, H = c.height;
-
-  const colB = new Float32Array(W);
-  for (let x = 0; x < W; x++) {
-    let sum = 0;
-    for (let y = 0; y < H; y++) { const i = (y * W + x) * 4; sum += (d[i] + d[i+1] + d[i+2]) / 3; }
-    colB[x] = sum / H;
-  }
-  const rowB = new Float32Array(H);
-  for (let y = 0; y < H; y++) {
-    let sum = 0;
-    for (let x = 0; x < W; x++) { const i = (y * W + x) * 4; sum += (d[i] + d[i+1] + d[i+2]) / 3; }
-    rowB[y] = sum / W;
+  // Minimum brightness per column and row
+  // Min brightness highlights pure-white gaps (Finder spacing etc.)
+  const colMin=new Float32Array(W).fill(255);
+  const rowMin=new Float32Array(H).fill(255);
+  for(let y=0;y<H;y++) for(let x=0;x<W;x++){
+    const i=(y*W+x)*4, b=(d[i]+d[i+1]+d[i+2])/3;
+    if(b<colMin[x])colMin[x]=b;
+    if(b<rowMin[y])rowMin[y]=b;
   }
 
-  s.vDivs = findBrightDivs(colB, cols - 1, W).map(x => x / sc / img.naturalWidth);
-  s.hDivs = findBrightDivs(rowB, rows - 1, H).map(y => y / sc / img.naturalHeight);
+  // Detect dividers using min brightness
+  const vd=findDividers(colMin, cols-1, W);
+  const hd=findDividers(rowMin, rows-1, H);
+
+  // Only use auto-detected position if it sits on a clearly bright (white) region
+  // Otherwise keep equal-split default (more reliable for tight composites)
+  const BRIGHT_THRESHOLD = 200;
+  s.vDivs = vd.map((x, i) => {
+    const frac = x / sc / img.naturalWidth;
+    return colMin[x] > BRIGHT_THRESHOLD ? frac : (i+1)/cols;
+  });
+  s.hDivs = hd.map((y, i) => {
+    const frac = y / sc / img.naturalHeight;
+    return rowMin[y] > BRIGHT_THRESHOLD ? frac : (i+1)/rows;
+  });
+
   rebuildSliders(id);
-  drawPreview(id);
+  drawPrev(id);
 }
 
-function findBrightDivs(bright, count, total) {
-  const k = 4, sm = new Float32Array(total);
-  for (let i = 0; i < total; i++) {
-    let s = 0, n = 0;
-    for (let j = i - k; j <= i + k; j++) { if (j >= 0 && j < total) { s += bright[j]; n++; } }
-    sm[i] = s / n;
-  }
-  return Array.from({length: count}, (_, d) => {
-    const exp = total * (d + 1) / (count + 1);
-    const win = total / (count + 1) * 0.28;
-    const lo = Math.max(0, Math.round(exp - win)), hi = Math.min(total - 1, Math.round(exp + win));
-    let best = Math.round(exp), bestB = -1;
-    for (let i = lo; i <= hi; i++) { if (sm[i] > bestB) { bestB = sm[i]; best = i; } }
+function findDividers(bright, count, total) {
+  // Smooth with kernel
+  const k=3, sm=new Float32Array(total);
+  for(let i=0;i<total;i++){let s=0,n=0;for(let j=i-k;j<=i+k;j++){if(j>=0&&j<total){s+=bright[j];n++;}}sm[i]=s/n;}
+  return Array.from({length:count},(_,d)=>{
+    const exp=total*(d+1)/(count+1), win=total/(count+1)*0.3;
+    const lo=Math.max(0,Math.round(exp-win)), hi=Math.min(total-1,Math.round(exp+win));
+    let best=Math.round(exp), bestB=-1;
+    for(let i=lo;i<=hi;i++){if(sm[i]>bestB){bestB=sm[i];best=i;}}
     return best;
   });
 }
 
-/* ==================== SLIDERS ==================== */
-function rebuildSliders(id) {
-  const s = slots[id];
-  const adj = document.getElementById('adj-' + id);
-  adj.innerHTML = '';
+/* ======== GRID CHANGE ======== */
+function gridChange(id){if(!slots[id]?.img)return;const s=slots[id];const c=parseInt(document.getElementById('cols-'+id).value)||4;const r=parseInt(document.getElementById('rows-'+id).value)||2;s.cols=c;s.rows=r;s.vDivs=Array.from({length:c-1},(_,i)=>(i+1)/c);s.hDivs=Array.from({length:r-1},(_,i)=>(i+1)/r);rebuildSliders(id);drawPrev(id);}
 
-  const mkSlider = (label, val, min, max, onChange) => {
-    const row = document.createElement('div');
-    row.className = 'slider-item';
-    row.innerHTML = `<label>${label}</label>`;
-    const inp = document.createElement('input');
-    inp.type = 'range'; inp.min = min; inp.max = max; inp.step = 0.5; inp.value = val;
-    const sv = document.createElement('span');
-    sv.className = 'sv'; sv.textContent = parseFloat(val).toFixed(1) + '%';
-    inp.oninput = () => { sv.textContent = parseFloat(inp.value).toFixed(1) + '%'; onChange(parseFloat(inp.value) / 100); };
-    row.appendChild(inp); row.appendChild(sv);
-    return row;
+/* ======== SLIDERS ======== */
+function rebuildSliders(id){
+  const s=slots[id], adj=document.getElementById('adj-'+id); adj.innerHTML='';
+  const mk=(label,val,onChange)=>{
+    const row=document.createElement('div');row.className='adj-item';
+    row.innerHTML=`<label>${label}</label>`;
+    const inp=document.createElement('input');inp.type='range';inp.min=2;inp.max=98;inp.step=0.5;inp.value=val;
+    const sv=document.createElement('span');sv.className='sv';sv.textContent=parseFloat(val).toFixed(1)+'%';
+    inp.oninput=()=>{sv.textContent=parseFloat(inp.value).toFixed(1)+'%';onChange(parseFloat(inp.value)/100);};
+    row.appendChild(inp);row.appendChild(sv);return row;
   };
+  s.vDivs.forEach((v,j)=>adj.appendChild(mk(`縦線 ${j+1}`,(v*100).toFixed(1),pct=>{s.vDivs[j]=pct;drawPrev(id);})));
+  s.hDivs.forEach((v,j)=>adj.appendChild(mk(`横線 ${j+1}`,(v*100).toFixed(1),pct=>{s.hDivs[j]=pct;drawPrev(id);})));
+}
+function toggleAdj(id){document.getElementById('adj-'+id).classList.toggle('open');}
 
-  s.vDivs.forEach((v, j) => {
-    adj.appendChild(mkSlider(`縦線 ${j + 1}`, (v * 100).toFixed(1), 2, 98,
-      pct => { s.vDivs[j] = pct; drawPreview(id); }));
-  });
-  s.hDivs.forEach((v, j) => {
-    adj.appendChild(mkSlider(`横線 ${j + 1}`, (v * 100).toFixed(1), 2, 98,
-      pct => { s.hDivs[j] = pct; drawPreview(id); }));
-  });
+/* ======== PREVIEW ======== */
+function drawPrev(id){
+  const s=slots[id]; if(!s.img)return;
+  const img=s.img, pv=document.getElementById('pv-'+id); pv.innerHTML='';
+  const maxW=175, sc=Math.min(1,maxW/img.naturalWidth);
+  const cv=document.createElement('canvas');
+  cv.width=Math.round(img.naturalWidth*sc); cv.height=Math.round(img.naturalHeight*sc);
+  const ctx=cv.getContext('2d'); ctx.drawImage(img,0,0,cv.width,cv.height);
+  ctx.strokeStyle='rgba(255,50,50,.9)'; ctx.lineWidth=1.5; ctx.setLineDash([5,3]);
+  for(const f of s.vDivs){const x=Math.round(f*cv.width);ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,cv.height);ctx.stroke();}
+  for(const f of s.hDivs){const y=Math.round(f*cv.height);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(cv.width,y);ctx.stroke();}
+  const h=document.createElement('div');h.className='pv-hint';h.textContent='赤線＝切れ目　ズレ→手動調整';
+  pv.appendChild(cv);pv.appendChild(h);
 }
 
-function toggleAdjust(id) {
-  const adj = document.getElementById('adj-' + id);
-  adj.classList.toggle('open');
+/* ======== BACKGROUND REMOVAL ======== */
+function removeBg(canvas, ctx, tol){
+  const id=ctx.getImageData(0,0,canvas.width,canvas.height);
+  const d=id.data, W=canvas.width, H=canvas.height;
+  const vis=new Uint8Array(W*H), stk=new Int32Array(W*H); let top=-1;
+  const white=p=>{const i=p*4;if(d[i+3]<10)return true;return d[i]>=255-tol&&d[i+1]>=255-tol&&d[i+2]>=255-tol;};
+  const push=(x,y)=>{if(x<0||x>=W||y<0||y>=H)return;const p=y*W+x;if(vis[p]||!white(p))return;vis[p]=1;stk[++top]=p;};
+  for(let x=0;x<W;x++){push(x,0);push(x,H-1);}
+  for(let y=1;y<H-1;y++){push(0,y);push(W-1,y);}
+  while(top>=0){const p=stk[top--];d[p*4+3]=0;const x=p%W,y=(p/W)|0;push(x+1,y);push(x-1,y);push(x,y+1);push(x,y-1);}
+  ctx.putImageData(id,0,0);
 }
 
-/* ==================== PREVIEW ==================== */
-function drawPreview(id) {
-  const s = slots[id];
-  if (!s.img) return;
-  const img = s.img;
-  const pv = document.getElementById('pv-' + id);
-  pv.innerHTML = '';
+/* ======== AUTO BADGE DETECTION & REMOVAL ======== */
+// After background removal, scans the specified corner for a small isolated
+// cluster of non-transparent pixels (= the numbered badge ⑨⑩ etc.)
+// and removes it with a circular mask.
+function autoRemoveBadge(canvas, ctx, corner, maxRadius) {
+  const W=canvas.width, H=canvas.height;
+  // Search area: 20% × 20% of cell (capped at maxRadius*2)
+  const sw=Math.min(Math.round(W*0.22), maxRadius*2);
+  const sh=Math.min(Math.round(H*0.22), maxRadius*2);
+  const ox = corner.includes('r') ? W-sw : 0;
+  const oy = corner.includes('b') ? H-sh : 0;
 
-  const maxW = pv.offsetWidth || 260;
-  const sc = Math.min(1, maxW / img.naturalWidth);
-  const c = document.createElement('canvas');
-  c.width = Math.round(img.naturalWidth * sc);
-  c.height = Math.round(img.naturalHeight * sc);
-  const ctx = c.getContext('2d');
-  ctx.drawImage(img, 0, 0, c.width, c.height);
+  const id=ctx.getImageData(ox, oy, sw, sh);
+  const d=id.data;
 
-  ctx.strokeStyle = 'rgba(255,50,50,.85)';
-  ctx.lineWidth = 1.5;
-  ctx.setLineDash([5, 3]);
-  for (const f of s.vDivs) {
-    const x = Math.round(f * c.width);
-    ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, c.height); ctx.stroke();
-  }
-  for (const f of s.hDivs) {
-    const y = Math.round(f * c.height);
-    ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(c.width, y); ctx.stroke();
-  }
-
-  const hint = document.createElement('div');
-  hint.className = 'prev-hint';
-  hint.textContent = '赤線＝切れ目。ズレていたら「グリッドを手動調整」';
-  pv.appendChild(c);
-  pv.appendChild(hint);
-}
-
-/* ==================== BACKGROUND REMOVAL ==================== */
-function removeBg(canvas, ctx, tol) {
-  const id = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const d = id.data; const W = canvas.width, H = canvas.height;
-  const vis = new Uint8Array(W * H);
-  const stk = new Int32Array(W * H); let top = -1;
-
-  const white = pos => {
-    const i = pos * 4;
-    if (d[i + 3] < 10) return true;
-    return d[i] >= 255 - tol && d[i+1] >= 255 - tol && d[i+2] >= 255 - tol;
-  };
-  const push = (x, y) => {
-    if (x < 0 || x >= W || y < 0 || y >= H) return;
-    const p = y * W + x; if (vis[p] || !white(p)) return;
-    vis[p] = 1; stk[++top] = p;
-  };
-  for (let x = 0; x < W; x++) { push(x, 0); push(x, H - 1); }
-  for (let y = 1; y < H - 1; y++) { push(0, y); push(W - 1, y); }
-  while (top >= 0) {
-    const p = stk[top--]; d[p * 4 + 3] = 0;
-    const x = p % W, y = (p / W) | 0;
-    push(x + 1, y); push(x - 1, y); push(x, y + 1); push(x, y - 1);
-  }
-  ctx.putImageData(id, 0, 0);
-}
-
-/* ==================== EDGE TRIM ==================== */
-function applyEdgeTrim(canvas, ctx, t, l, r, b) {
-  if (t <= 0 && l <= 0 && r <= 0 && b <= 0) return;
-  const W = canvas.width, H = canvas.height;
-  const id = ctx.getImageData(0, 0, W, H);
-  const d = id.data;
-  const trim = (x, y) => { d[(y * W + x) * 4 + 3] = 0; };
-  for (let y = 0; y < Math.min(t, H); y++) for (let x = 0; x < W; x++) trim(x, y);
-  for (let y = Math.max(0, H - b); y < H; y++) for (let x = 0; x < W; x++) trim(x, y);
-  for (let x = 0; x < Math.min(l, W); x++) for (let y = 0; y < H; y++) trim(x, y);
-  for (let x = Math.max(0, W - r); x < W; x++) for (let y = 0; y < H; y++) trim(x, y);
-  ctx.putImageData(id, 0, 0);
-}
-
-/* ==================== CORNER BADGE MASK ==================== */
-function applyBadgeMask(canvas, ctx, corner, radius) {
-  if (radius <= 0) return;
-  const W = canvas.width, H = canvas.height;
-  const id = ctx.getImageData(0, 0, W, H);
-  const d = id.data;
-  let cx, cy;
-  if (corner === 'tl') { cx = 0; cy = 0; }
-  else if (corner === 'tr') { cx = W; cy = 0; }
-  else if (corner === 'bl') { cx = 0; cy = H; }
-  else { cx = W; cy = H; }
-  const r2 = radius * radius;
-  const x0 = Math.max(0, cx - radius), x1 = Math.min(W, cx + radius);
-  const y0 = Math.max(0, cy - radius), y1 = Math.min(H, cy + radius);
-  for (let y = y0; y < y1; y++) {
-    for (let x = x0; x < x1; x++) {
-      if ((x - cx) ** 2 + (y - cy) ** 2 <= r2) d[(y * W + x) * 4 + 3] = 0;
+  // Find non-transparent pixels in the search area
+  let sumX=0, sumY=0, count=0;
+  let minX=sw, maxX=0, minY=sh, maxY=0;
+  for(let y=0;y<sh;y++) for(let x=0;x<sw;x++){
+    const i=(y*sw+x)*4;
+    if(d[i+3]>40){
+      sumX+=x; sumY+=y; count++;
+      if(x<minX)minX=x; if(x>maxX)maxX=x;
+      if(y<minY)minY=y; if(y>maxY)maxY=y;
     }
   }
-  ctx.putImageData(id, 0, 0);
-}
 
-/* ==================== NAMING ==================== */
-function getNames(id, total) {
-  const custom = (document.getElementById('names-' + id).value || '').trim();
-  if (custom) {
-    const arr = custom.split('\n').map(s => s.trim()).filter(Boolean);
-    return Array.from({length: total}, (_, i) => arr[i] || ('item_' + (i + 1)));
+  // Need enough pixels but not too many (badge is small, not the whole sticker)
+  if(count<20||count>sw*sh*0.5) return;
+
+  // Badge bounding box should be roughly square-ish
+  const bw=maxX-minX+1, bh=maxY-minY+1;
+  if(bw<3||bh<3) return;
+  const ar=bw/bh;
+  if(ar<0.3||ar>3) return;
+
+  // Badge should be small relative to the cell
+  if(bw>W*0.22||bh>H*0.22) return;
+
+  // Center of the detected badge cluster
+  const cx = ox + sumX/count;
+  const cy = oy + sumY/count;
+  const radius = Math.max(bw,bh)/2 * 1.4 + 4; // add padding
+  if(radius>maxRadius) return; // safety cap
+
+  // Apply circular transparency mask
+  const fid=ctx.getImageData(0,0,W,H);
+  const fd=fid.data;
+  const r2=radius*radius;
+  const x0=Math.max(0,Math.floor(cx-radius)), x1=Math.min(W,Math.ceil(cx+radius));
+  const y0=Math.max(0,Math.floor(cy-radius)), y1=Math.min(H,Math.ceil(cy+radius));
+  for(let y=y0;y<y1;y++) for(let x=x0;x<x1;x++){
+    if((x-cx)**2+(y-cy)**2<=r2) fd[(y*W+x)*4+3]=0;
   }
-  const prefix = document.getElementById('prefix-' + id).value || '';
-  const start = parseInt(document.getElementById('startnum-' + id).value) || 1;
-  const digits = parseInt(document.getElementById('digits-' + id).value) || 2;
-  return Array.from({length: total}, (_, i) => prefix + String(start + i).padStart(digits, '0'));
+  ctx.putImageData(fid,0,0);
 }
 
-/* ==================== SPLIT IMAGE ==================== */
-function splitImage(id) {
-  const s = slots[id];
-  const img = s.img;
-  const W = img.naturalWidth, H = img.naturalHeight;
-  const tol = parseInt(document.getElementById('tol').value);
-  const cropPct = parseInt(document.getElementById('crop').value);
-  const trimT = parseInt(document.getElementById('trim-t').value) || 0;
-  const trimL = parseInt(document.getElementById('trim-l').value) || 0;
-  const trimR = parseInt(document.getElementById('trim-r').value) || 0;
-  const trimB = parseInt(document.getElementById('trim-b').value) || 0;
-  const badgeEn = document.getElementById('badge-en').checked;
-  const badgeCorner = document.getElementById('badge-corner').value;
-  const badgeR = parseInt(document.getElementById('badge-r').value) || 40;
+/* ======== NAMING ======== */
+function getNames(id, total){
+  const custom=(document.getElementById('nm-'+id).value||'').trim();
+  if(custom){const arr=custom.split('\n').map(s=>s.trim()).filter(Boolean);return Array.from({length:total},(_,i)=>arr[i]||('item_'+(i+1)));}
+  const pfx=document.getElementById('pfx-'+id).value||'';
+  const sn=parseInt(document.getElementById('sn-'+id).value)||1;
+  const dg=parseInt(document.getElementById('dg-'+id).value)||2;
+  return Array.from({length:total},(_,i)=>pfx+String(sn+i).padStart(dg,'0'));
+}
 
-  const vd = [0, ...s.vDivs.map(f => f * W), W];
-  const hd = [0, ...s.hDivs.map(f => f * H), H * (1 - cropPct / 100)];
-  const cols = vd.length - 1;
-  const rows = hd.length - 1;
-  const names = getNames(id, rows * cols);
-  const results = [];
+/* ======== SPLIT ONE SLOT ======== */
+function splitSlot(id){
+  const s=slots[id], img=s.img;
+  const W=img.naturalWidth, H=img.naturalHeight;
+  const tol=parseInt(document.getElementById('tol').value);
+  const bcPct=parseInt(document.getElementById('bc-'+id).value)||0;
+  const tcPct=parseInt(document.getElementById('tc-'+id).value)||0;
+  const badgeAuto=document.getElementById('badge-auto').checked;
+  const badgeCorner=document.getElementById('badge-corner').value;
+  const badgeMaxR=parseInt(document.getElementById('badge-maxr').value)||60;
 
-  for (let r = 0; r < rows; r++) {
-    for (let c = 0; c < cols; c++) {
-      const sx = Math.round(vd[c]), sw = Math.round(vd[c+1] - vd[c]);
-      const sy = Math.round(hd[r]), sh = Math.round(hd[r+1] - hd[r]);
-      if (sw <= 0 || sh <= 0) continue;
+  const topOff=H*(tcPct/100);
+  const botOff=H*(bcPct/100);
+  const usedH=H-topOff-botOff;
 
-      const cv = document.createElement('canvas');
-      cv.width = sw; cv.height = sh;
-      const ctx = cv.getContext('2d');
-      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+  const vd=[0,...s.vDivs.map(f=>f*W),W];
+  const hd=[0,...s.hDivs.map(f=>f*usedH),usedH];
+  const cols=vd.length-1, rows=hd.length-1;
+  const names=getNames(id,rows*cols);
+  const results=[];
 
-      removeBg(cv, ctx, tol);
-      applyEdgeTrim(cv, ctx, trimT, trimL, trimR, trimB);
-      if (badgeEn) applyBadgeMask(cv, ctx, badgeCorner, badgeR);
-
-      results.push({ canvas: cv, name: names[r * cols + c] });
-    }
+  for(let r=0;r<rows;r++) for(let c=0;c<cols;c++){
+    const sx=Math.round(vd[c]),sw=Math.round(vd[c+1]-vd[c]);
+    const sy=Math.round(hd[r]+topOff),sh=Math.round(hd[r+1]-hd[r]);
+    if(sw<=0||sh<=0)continue;
+    const cv=document.createElement('canvas');
+    cv.width=sw; cv.height=sh;
+    const ctx=cv.getContext('2d');
+    ctx.drawImage(img,sx,sy,sw,sh,0,0,sw,sh);
+    // 1. Remove background
+    removeBg(cv,ctx,tol);
+    // 2. Auto-detect and remove badge (after BG removal so badge is isolated)
+    if(badgeAuto) autoRemoveBadge(cv,ctx,badgeCorner,badgeMaxR);
+    results.push({canvas:cv,name:names[r*cols+c]});
   }
   return results;
 }
 
-/* ==================== PROCESS ALL ==================== */
-async function processAll() {
-  const ids = Object.keys(slots).filter(id => slots[id].img);
-  if (!ids.length) { document.getElementById('status').textContent = '⚠️ 画像がアップロードされていません。'; return; }
-
-  const pb = document.getElementById('proc-btn');
-  const db = document.getElementById('dl-btn');
-  const pw = document.getElementById('prog-wrap');
-  const bar = document.getElementById('prog-bar');
-  const st = document.getElementById('status');
-  const rg = document.getElementById('result-grid');
-  const rs = document.getElementById('result-sec');
-
-  pb.disabled = db.disabled = true;
-  processed.length = 0; rg.innerHTML = '';
-  pw.style.display = 'block'; bar.style.width = '0%';
-  st.textContent = '処理中...'; rs.style.display = 'none';
-
-  // Count total
-  let total = 0;
-  for (const id of ids) {
-    const s = slots[id];
-    total += (s.hDivs.length + 1) * (s.vDivs.length + 1);
-  }
-  let done = 0;
-
-  for (const id of ids) {
+/* ======== PROCESS ALL ======== */
+async function processAll(){
+  const ids=Object.keys(slots).filter(id=>slots[id].img);
+  if(!ids.length){document.getElementById('status').textContent='⚠️ 画像がありません';return;}
+  const pb=document.getElementById('proc-btn'),db=document.getElementById('dl-btn');
+  const pw=document.getElementById('prog-wrap'),bar=document.getElementById('prog-bar');
+  const st=document.getElementById('status'),rg=document.getElementById('result-grid'),rs=document.getElementById('result-sec');
+  pb.disabled=db.disabled=true; processed.length=0; rg.innerHTML='';
+  pw.style.display='block'; bar.style.width='0%'; st.textContent='処理中...'; rs.style.display='none';
+  let total=0;
+  for(const id of ids){const s=slots[id];total+=(s.hDivs.length+1)*(s.vDivs.length+1);}
+  let done=0;
+  for(const id of ids){
     await tick();
-    const items = splitImage(id);
-    const group = document.createElement('div');
-    group.className = 'r-group';
-    for (const it of items) {
-      processed.push(it);
-      group.appendChild(makeResultItem(it));
-      done++;
-      bar.style.width = (done / total * 100) + '%';
-    }
-    rg.appendChild(group);
-    await tick();
+    const items=splitSlot(id);
+    const g=document.createElement('div');g.className='r-group';
+    for(const it of items){processed.push(it);g.appendChild(mkRI(it));done++;bar.style.width=(done/total*100)+'%';}
+    rg.appendChild(g);await tick();
   }
+  rs.style.display='block';db.disabled=false;pb.disabled=false;
+  st.textContent=`✅ ${done}枚を処理しました。チェッカー柄＝透明部分です。`;
+}
+const tick=()=>new Promise(r=>setTimeout(r,15));
 
-  rs.style.display = 'block';
-  db.disabled = false; pb.disabled = false;
-  st.textContent = `✅ ${done}枚を処理しました。チェッカー柄 ＝ 透明部分です。`;
+function mkRI({canvas,name}){
+  const item=document.createElement('div');item.className='r-item';
+  const wrap=document.createElement('div');wrap.className='c-wrap';
+  wrap.title=name+'.png をダウンロード';wrap.onclick=()=>dlOne(canvas,name);wrap.appendChild(canvas);
+  const lbl=document.createElement('div');lbl.className='r-name';lbl.textContent=name;
+  item.appendChild(wrap);item.appendChild(lbl);return item;
 }
 
-const tick = () => new Promise(r => setTimeout(r, 15));
-
-function makeResultItem({ canvas, name }) {
-  const item = document.createElement('div');
-  item.className = 'result-item';
-  const wrap = document.createElement('div');
-  wrap.className = 'canvas-wrap';
-  wrap.title = name + '.png をダウンロード';
-  wrap.onclick = () => dlOne(canvas, name);
-  wrap.appendChild(canvas);
-  const lbl = document.createElement('div');
-  lbl.className = 'r-name'; lbl.textContent = name;
-  item.appendChild(wrap); item.appendChild(lbl);
-  return item;
-}
-
-/* ==================== DOWNLOAD ==================== */
-function dlOne(canvas, name) {
-  const a = document.createElement('a');
-  a.download = name + '.png';
-  a.href = canvas.toDataURL('image/png');
-  a.click();
-}
-
-async function dlZip() {
-  if (!processed.length) return;
-  const btn = document.getElementById('dl-btn');
-  const st = document.getElementById('status');
-  btn.disabled = true; st.textContent = 'ZIP作成中...';
-  const zip = new JSZip();
-  for (const { canvas, name } of processed) {
-    zip.file(name + '.png', canvas.toDataURL('image/png').split(',')[1], { base64: true });
+/* ======== DOWNLOAD ======== */
+function dlOne(canvas,name){const a=document.createElement('a');a.download=name+'.png';a.href=canvas.toDataURL('image/png');a.click();}
+async function dlZip(){
+  if(!processed.length)return;
+  const btn=document.getElementById('dl-btn'),st=document.getElementById('status');
+  btn.disabled=true; st.textContent='ZIP作成中...';
+  const zip=new JSZip(), used={};
+  for(const{canvas,name}of processed){
+    used[name]=(used[name]||0)+1;
+    const fn=used[name]>1?`${name}_${used[name]}`:name;
+    zip.file(fn+'.png',canvas.toDataURL('image/png').split(',')[1],{base64:true});
   }
-  const blob = await zip.generateAsync({ type: 'blob' });
-  const a = document.createElement('a');
-  a.download = 'stamps.zip'; a.href = URL.createObjectURL(blob); a.click();
-  st.textContent = '📦 ZIPダウンロード完了！';
-  btn.disabled = false;
+  const blob=await zip.generateAsync({type:'blob'});
+  const a=document.createElement('a');a.download='stamps.zip';a.href=URL.createObjectURL(blob);a.click();
+  st.textContent='📦 ZIPダウンロード完了！';btn.disabled=false;
 }
 
-/* ==================== INIT ==================== */
-addSlot(); // Start with one slot
+addSlot();
 </script>
 </body>
 </html>
